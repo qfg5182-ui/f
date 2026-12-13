@@ -7,10 +7,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY server.py ingest.py .
-COPY 11_Marketing_and_Sales_Management_Student_Module_3_Sep_24_1_1 (1).pdf /app/11_Marketing_and_Sales_Management_Student_Module_3_Sep_24_1_1 (1).pdf
+COPY ["11_Marketing_and_Sales_Management_Student_Module_3_Sep_24_1_1 (1).pdf", "/app/textbook.pdf"]
 
-ENV TEXTBOOK_PDF=/app/11_Marketing_and_Sales_Management_Student_Module_3_Sep_24_1_1 (1).pdf
-ENV TEXTBOOK_DB=/data/11_Marketing_and_Sales_Management_Student_Module_3_Sep_24_1_1 (1).sqlite
+ENV TEXTBOOK_PDF="/app/textbook.pdf"
+ENV TEXTBOOK_DB="/data/textbook.sqlite"
 
 EXPOSE 8000
 
